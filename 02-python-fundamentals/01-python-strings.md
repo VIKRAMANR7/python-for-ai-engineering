@@ -40,6 +40,8 @@ First line
 Second line
 ```
 
+- **Is a triple-quoted string a comment?** It’s still a string. Use `#` for comments. A **docstring** is a string at the start of a function, class or file that explains its purpose.
+
 ### How do I put a newline, tab or quote inside text?
 
 - An **escape sequence** uses a backslash (`\`) to give the next character a special meaning.
@@ -235,13 +237,16 @@ print(word[-2])  # o
 word = "Python"
 print(word[1:4])     # yth
 print(word[:2])      # Py
+print(word[2:])      # thon
+print(word[:])       # Python
 print(word[-3:])     # hon
 print(word[::2])     # Pto
 print(word[4:1:-1])  # oht
 print(word[::-1])    # nohtyP
 ```
 
-- `[:2]` starts at the beginning. `[-3:]` starts three characters from the end and takes the rest.
+- `[:2]` takes the first two characters. `[2:]` starts at index 2 and takes the rest. Leave both positions blank with `[:]` to get the whole string.
+- `[-3:]` takes the last three characters.
 - `[::2]` takes every other character. `[4:1:-1]` visits positions `4`, `3` and `2`.
 - `[::-1]` starts at the last character and walks backwards through the entire string.
 
@@ -664,6 +669,31 @@ print(list("abc"))          # ['a', 'b', 'c']
 
 - To get individual characters, use `list("abc")`. An empty separator in `"abc".split("")` raises `ValueError`.
 
+### How do I count words or find a whole word?
+
+- `len(sentence)` counts characters, including spaces. `len(sentence.split())` counts the pieces separated by whitespace.
+
+```python
+sentence = "A fox runs"
+words = sentence.split()
+
+print(len(sentence))        # 10
+print(words)                # ['A', 'fox', 'runs']
+print(len(words))           # 3
+print("fox" in sentence)    # True
+print("fox" in words)       # True
+```
+
+- What if the sentence contains `"foxes"`? A string search finds the letters `fox` inside `foxes`. A list search checks for an entire item equal to `"fox"`.
+
+```python
+sentence = "Two foxes run"
+print("fox" in sentence)          # True
+print("fox" in sentence.split())  # False
+```
+
+- `split()` leaves punctuation attached. For example, `"A fox!".split()` gives `['A', 'fox!']`. The second item includes the exclamation mark.
+
 ### What does the `1` mean in `split(",", 1)`?
 
 - The comma tells Python **where** it can cut. The second argument, called `maxsplit`, tells Python **how many cuts** it may make.
@@ -684,6 +714,15 @@ rsplit       a,b | c      first comma from the right
 
 - The vertical line marks the cut. The comma at the cut disappears. The other comma stays.
 - `rsplit()` chooses the cut from the right and keeps the pieces in their original order.
+
+- After splitting, use an index to select a piece. In this example, the part after `@` is the email domain. `[1]` selects the second piece.
+
+```python
+email = "ana@EXAMPLE.COM"
+parts = email.split("@", 1)
+print(parts)             # ['ana', 'EXAMPLE.COM']
+print(parts[1].lower())  # example.com
+```
 
 ### How can I separate a first name or a surname?
 
@@ -775,6 +814,18 @@ print(" ".join(letters))    # a b
 print(" - ".join(letters))  # a - b
 ```
 
+**How can I build a prompt from a list of topics?**
+
+- A prompt is a request you give an AI model. The spaces around `and` keep the two topics separate.
+
+```python
+topics = ["Python", "machine learning"]
+prompt = "Explain " + " and ".join(topics)
+print(prompt)  # Explain Python and machine learning
+```
+
+- This builds the text locally. It doesn’t send anything to a model.
+
 **How do I join numbers?**
 
 - `join()` needs strings. Passing the numbers directly to `"-".join([1, 2, 3])` raises `TypeError`.
@@ -853,6 +904,18 @@ print(" ".join(text.split()).lower())  # python for ai
 ```
 
 - The first line converts the text to lowercase before splitting. The second joins the words back together before converting them to lowercase.
+
+### How do I shorten a message without cutting a word in half?
+
+- Split the message into words first. Now `[:3]` selects the first three **words**. On the original string it would select just three **characters**.
+
+```python
+message = "Python makes text processing easy"
+words = message.split()
+print(message[:3])           # Pyt
+print(words[:3])             # ['Python', 'makes', 'text']
+print(" ".join(words[:3]))   # Python makes text
+```
 
 ### How can I check the result type?
 
@@ -1192,6 +1255,14 @@ label = "AI"
 print(f"{label:.<6}")  # AI....
 print(f"{label:.>6}")  # ....AI
 print(f"{label:.^6}")  # ..AI..
+```
+
+- You may also see `:6` or `:6s` in a report. Both reserve at least six character positions for the text. The optional `s` means string. The bars below show where the spaces end.
+
+```python
+label = "AI"
+print(f"|{label:6}|")   # |AI    |
+print(f"|{label:6s}|")  # |AI    |
 ```
 
 ### How does `zfill()` handle a sign?
