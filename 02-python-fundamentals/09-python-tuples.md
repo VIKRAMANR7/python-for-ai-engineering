@@ -621,48 +621,6 @@ print(f"{name}: {latency} ms")              # Model A: 180 ms
 
 ## Using tuples in AI applications
 
-### Why do `(3,)`, `(1, 3)` and `(3, 1)` mean different things?
-
-- A **shape** tells you how values are arranged. NumPy is a Python library for working with numerical data. Its arrays have a `shape` attribute that gives you a tuple.
-- The next example uses NumPy. Compare the brackets around the same three numbers.
-
-```python
-import numpy as np
-
-values = np.array([10, 20, 30])
-row = np.array([[10, 20, 30]])
-column = np.array([[10], [20], [30]])
-
-print(values.shape)  # (3,)
-print(row.shape)     # (1, 3)
-print(column.shape)  # (3, 1)
-print(column.size)   # 3
-```
-
-| Shape | How to read it | Number of values |
-| --- | --- | --- |
-| `(3,)` | One dimension containing three values. No separate row or column dimension. | 3 |
-| `(1, 3)` | One row with three columns | 3 |
-| `(3, 1)` | Three rows with one column each | 3 |
-
-- The comma in `(3,)` is the same one-item tuple rule you saw with `(42,)`. There’s no missing second number.
-- Each item in the shape tells you the size of one dimension. `len(column.shape)` gives 2 because there are two dimensions. `column.size` gives 3 because there are three numbers.
-
-### What does a shape of `(32, 768)` tell me?
-
-- An **embedding** is a sequence of numbers a model uses to represent something such as a piece of text. Imagine a collection with one embedding per row.
-
-```python
-shape = (32, 768)
-rows, values_per_row = shape
-print(rows)                   # 32
-print(values_per_row)         # 768
-print(rows * values_per_row)  # 24576
-```
-
-- Under that arrangement, there are 32 pieces of text and 768 numbers for each one. The shape describes the arrangement. It doesn’t contain the embeddings themselves.
-- A colour image might use `(224, 224, 3)` for height, width and three colour channels. A group of 32 such images might use `(32, 224, 224, 3)`. Some libraries put the colour channels before the height and width. Always check what each position represents.
-
 ### How do I keep a training example beside its answer?
 
 ```python
@@ -816,9 +774,9 @@ print(tuple(restored))  # ('Model A', 0.92)
 
 ```python
 result: tuple[str, float] = ("Model A", 0.94)
-shape: tuple[int, ...] = (32, 224, 224, 3)
+page_numbers: tuple[int, ...] = (2, 5, 8, 11)
 print(result[0])   # Model A
-print(len(shape))  # 4
+print(len(page_numbers))  # 4
 ```
 
 - These **type hints** describe what you expect. `tuple[str, float]` means exactly two items, text first and a float second. `tuple[int, ...]` means any number of integers. The three dots allow the length to vary.
