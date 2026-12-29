@@ -31,13 +31,11 @@ score += 5
 print(score, previous)  # 15 10
 ```
 
-Integers are **immutable**. Both names initially refer to `10`. The assignment makes `score` refer to `15` while `previous` still refers to `10`. Python may reuse an existing object for the result.
+Integers are **immutable**. Both names initially refer to `10`. The assignment makes `score` refer to `15` while `previous` still refers to `10`.
 
-Python integers have no fixed 32-bit or 64-bit ceiling. Larger values require more memory. Converting a huge number to decimal text has a separate limit covered in the reference section.
+Python integers have no fixed 32-bit or 64-bit ceiling. Larger values require more memory.
 
----
-
-## 2. Writing integers
+### Writing integers
 
 ### How do I make large numbers easier to read?
 
@@ -48,7 +46,7 @@ users = 1_000_000
 print(users)  # 1000000
 ```
 
-- Use one underscore between digits. A base prefix can also be followed by one underscore, so `0x_FF` means `255`. Both `100_` and `1__000` are invalid. Python reads `_100` as a variable name.
+- Use one underscore between digits. Both `100_` and `1__000` are invalid. Python reads `_100` as a variable name.
 
 ### Why did `x = 1,000` give me `(1, 0)`?
 
@@ -61,6 +59,8 @@ print(type(x))  # <class 'tuple'>
 ```
 
 - **Use underscores (`1_000`), never commas**, when writing large numbers in code.
+
+## 2. Number systems and division
 
 ### Why does `0042` cause an error?
 
@@ -79,10 +79,6 @@ print(0o52)      # 42  (base 8 — octal)
 print(0x2A)      # 42  (base 16 — hexadecimal)
 ```
 
----
-
-## 3. Arithmetic and comparisons
-
 ### Quick reference for basic operators
 
 | Operator | Meaning | Example | Result |
@@ -95,7 +91,7 @@ print(0x2A)      # 42  (base 16 — hexadecimal)
 
 - Python has **no `++` or `--`**. Write `x += 1` or `x -= 1` to step a number by one. Writing `++x` does not change `x` at all.
 
-### Why did `x /= 2` change my integer into a decimal?
+### Why did `x /= 2` change my integer into a float?
 
 - Single slash `/` always produces a `float`, even when the answer is exact. That means `/=` turns an `int` variable into a `float`. Use `//=` with an integer divisor when you want the floor of the quotient.
 
@@ -110,6 +106,8 @@ print(y, type(y))   # 5 <class 'int'>
 ```
 
 - Also, if either side of `//` is already a `float` (like `10 // 2.0`), the result is a `float` (`5.0`).
+
+## 3. Remainders and powers
 
 ### Why is `-11 // 2` equal to `-6` instead of `-5`?
 
@@ -167,6 +165,8 @@ print(5 % 2.0)        # 1.0
 
 A negative integer exponent gives a reciprocal, so `2 ** -2` means `1 / (2 ** 2)`. Mixing an integer with a float in the addition and remainder examples gives a float.
 
+## 4. Updating and comparing values
+
 ### How do I update a running total?
 
 Each row starts with `x = 10`. Read `x += 3` as “add three and save the result back in x.”
@@ -198,9 +198,7 @@ Division, floor division and remainder with zero as the divisor all raise `ZeroD
 
 A nonzero integer remainder has the divisor's sign. For example, `17 % -5` is `-3` because `17 = (-4 × -5) + (-3)`.
 
----
-
-## 4. Conversion and user input
+### Conversion and user input
 
 ### How does `int()` convert values to a whole number?
 
@@ -218,9 +216,11 @@ print(int(True))      # 1
 print(int(False))     # 0
 ```
 
+## 5. Reading numbers from text
+
 ### How do I convert binary or hex text into an integer?
 
-- Pass the **base** (from `2` to `36`) as a second value. This works **when the first value is a string, `bytes` or `bytearray`** — `int(42, 16)` raises `TypeError`.
+- Pass the **base** (from `2` to `36`) as a second value. Use text for the first value here — `int(42, 16)` raises `TypeError`.
 - Pass `0` as the base to let Python read a prefix such as `0b`, `0o` or `0x`.
 
 ```python
@@ -270,19 +270,23 @@ print(int(float(digits)))  # 9007199254740992
 
 At this size, a typical Python float cannot represent every consecutive integer. Convert integer text directly with `int()` to preserve its exact value.
 
----
+## 6. Functions, methods and attributes
 
-## 5. Functions, methods and attributes
+A **function** takes input inside parentheses. A **method** is a function you call through a value using a dot. For an **attribute** that stores information, use a dot and read the value directly.
 
-### What is the difference between `abs(-7)`, `(42).bit_length()` and `(42).numerator`?
+```python
+print(abs(-7))          # 7
+print("hello".upper())  # HELLO
 
-Beginners often mix these three forms up. Here is the easiest way to tell them apart:
+import math
+print(math.pi)          # 3.141592653589793
+```
 
-| Kind | How you write it | Example | Plain-English meaning |
-| --- | --- | --- | --- |
-| **Built-in function** | `func(value)` | `abs(-7)` | A general tool Python gives you everywhere. No dot needed. |
-| **Method** | `value.method()` | `(42).bit_length()` | An action that belongs to the integer itself. Always ends with `()`. |
-| **Attribute** | `value.name` | `(42).numerator` | A piece of information sitting on the integer. No `()`. |
+Here, `abs()` finds the distance from zero. The string method `upper()` returns uppercase text. The attribute `math.pi` gives the value of pi without a function call.
+
+### How many binary digits does a number need?
+
+The number 42 is written as 101010 in binary. It takes six digits to write it, so `bit_length()` returns 6.
 
 ### Why does `42.bit_length()` give a `SyntaxError`?
 
@@ -295,13 +299,9 @@ print(n.bit_length())     # 6
 print((42).bit_length())  # 6
 ```
 
----
+### Useful numeric functions
 
-## 6. Useful numeric functions
-
-These built-in tools work anywhere without `import`.
-
-### Which quick built-in helpers work with integers?
+### Which built-in functions help with integers?
 
 ```python
 print(abs(-7))            # 7       (distance from zero — drops the sign)
@@ -319,21 +319,22 @@ print(bool(0))   # False
 print(bool(-1))  # True
 ```
 
+## 7. Powers and rounding
+
 ### How does `pow()` differ from `**`?
 
 - With two numbers, `pow(2, 10)` does the same thing as `2 ** 10`.
 - For nonnegative integer powers and a **nonzero integer modulus**, `pow(a, b, m)` calculates `(a ** b) % m` quickly without building a giant number in between.
-- With `-1` as the power and a modulus greater than one that shares no common factor above one with the base, it finds the number that multiplies back to remainder `1` (here `3 * 5 % 7 == 1`).
 
 ```python
 print(pow(2, 10, 100))  # 24
-print(pow(3, -1, 7))    # 5
+
 print(pow(0, 0))        # 1  (Python's rule)
 ```
 
 ### Why does `round(2.5)` give `2`, not `3`?
 
-- Python uses **"round half to even"** (sometimes called banker's rounding). When a value sits exactly halfway between two numbers, Python picks the **even** one so rounding errors balance out over lots of data.
+- Python uses **"round half to even"** (sometimes called banker's rounding). When a value sits exactly halfway between two numbers, Python picks the **even** one to reduce rounding bias.
 - A negative second argument rounds to tens (`-1`), hundreds (`-2`) or thousands (`-3`) — and keeps an `int` as an `int`.
 
 ```python
@@ -360,11 +361,11 @@ print(math.lcm(4, 6))     # 12   (least positive common multiple of 4 and 6)
 print(math.factorial(5))  # 120  (5 * 4 * 3 * 2 * 1)
 ```
 
-- **Gotcha:** `math.pow(2, 10)` always returns a `float` (`1024.0`). Use `2 ** 10` or built-in `pow(2, 10)` when you want an `int` (`1024`).
+- **Remember** `math.pow(2, 10)` always returns a `float` (`1024.0`). Use `2 ** 10` or built-in `pow(2, 10)` when you want an `int` (`1024`).
 
----
+## 8. Formatting and extracting digits
 
-## 7. Formatting integers
+### Formatting integers
 
 Use an f-string with a colon (`:`) to format how an integer looks without changing the value stored in the variable.
 
@@ -379,10 +380,6 @@ print(f"{42:#x}")   # 0x2a       (hex with 0x prefix)
 ```
 
 - Using `:d` tells Python you expect a whole number. Formatting a float like `f"{3.14:05d}"` raises `ValueError`.
-
----
-
-## 8. Integer problem solving
 
 ### How can I take a number apart?
 
@@ -408,6 +405,8 @@ Each decimal place is worth ten times the place to its right. Dividing by ten se
 | Append a seven | `n * 10 + 7` | `47297` |
 
 Use `abs(n)` first when you want the digits of a negative integer. A numeric result drops leading zeros, so use text if you need to preserve them.
+
+## 9. Batches and practical calculations
 
 ### How many batches do I need?
 
@@ -437,18 +436,14 @@ print(math.isqrt(n) ** 2 == n)  # True
 
 Ceiling division rounds up. Negating before floor division and again afterward reverses the rounding direction. The divisor must be nonzero. Use the perfect-square test only for nonnegative integers.
 
----
+### AI and backend examples
 
-## 9. AI and backend examples
+- **Use `int` for** token counts, batch sizes, retry limits, page numbers, array indexes and HTTP status codes (`200`, `404`, `429`, `500`).
+- **Use `str` for** phone numbers, PINs, OTPs, postal codes and IDs with leading zeros — otherwise Python drops the leading zeros or lets someone accidentally do math on them.
 
-- **Good fits for `int`:** token counts, batch sizes, retry limits, page numbers, array indexes and HTTP status codes (`200`, `404`, `429`, `500`).
-- **Keep these as `str` instead:** phone numbers, PINs, OTPs, postal codes and IDs with leading zeros — otherwise Python drops the leading zeros or lets someone accidentally do math on them.
+## 10. Working with bits
 
----
-
-## 10. Bitwise operators
-
-Most beginners do not need these every day, so skim them now and come back when you see them in code. They work directly on the `0`s and `1`s inside an integer (never on floats).
+A **bit** is a single binary digit, either 0 or 1. Write 5 as 101 and 3 as 011. The leading zero simply lines up the digits. Compare each pair of digits to see how the first three operators work.
 
 | Operator | What it does | Example | Result |
 | --- | --- | --- | --- |
@@ -462,122 +457,65 @@ Most beginners do not need these every day, so skim them now and come back when 
 - Shifting by a negative amount (`5 << -1`) raises `ValueError`.
 - In order of operations, `&`, `|`, `^` run **after** `+`/`*` and **before** `==`/`<`. Add parentheses whenever you mix them so the meaning is obvious at a glance.
 
----
+### How do I count the ones?
 
-## 11. Integer methods and attributes
-
-Integers have only a handful of built-in methods (called with a dot and `()`) and read-only attributes (called with a dot and no `()`).
-
-### Methods for inspecting binary bits
-
-- **`.bit_length()`** tells you how many binary digits you need to write the number (ignoring the minus sign and leading zeros). Zero needs `0` bits.
-- **`.bit_count()`** counts how many `1`s appear in the binary form of the number's positive value (added in Python 3.10).
+The binary form of 19 is 10011. It takes five digits to write, and three of those digits are ones. Both methods ignore the minus sign.
 
 ```python
-print((0).bit_length())    # 0
-print((-37).bit_length())  # 6  (bin(-37) is '-0b100101')
-print((19).bit_count())    # 3  (bin(19) is '0b10011')
+print((19).bit_length())   # 5
+print((19).bit_count())    # 3
 print((-19).bit_count())   # 3
+print((0).bit_length())    # 0
 ```
 
-### Methods for converting between integers and bytes
+### How can I find the number that appears once?
 
-- **`.to_bytes()`** packs an integer into raw bytes (useful when working with files or network messages).
-- **`int.from_bytes()`** reads raw bytes back into an integer.
-- `byteorder='big'` puts the largest part of the number first (`'little'` reverses it). `signed=True` lets you store negative numbers; without it, negative numbers raise `OverflowError`.
+If every other integer appears exactly twice, XOR cancels each matching pair. This works because `x ^ x` gives zero and `x ^ 0` gives x.
 
 ```python
-print((0).to_bytes())                               # b'\x00'
-print((1024).to_bytes(2, 'big'))                    # b'\x04\x00'
-print((-1).to_bytes(1, 'big', signed=True))         # b'\xff'
-print(int.from_bytes(b'\x04\x00', 'big'))           # 1024
-print(int.from_bytes(b'\xff', 'big', signed=True))  # -1
+answer = 0
+for number in [5, 3, 5]:
+    answer ^= number
+print(answer)  # 3
 ```
 
-- If the chosen `length` is too small to hold the number, Python raises `OverflowError`.
-- Default values (`length=1`, `byteorder='big'`) were added in Python 3.11.
+The running result goes from 0 to 5, then to 6, then to 3. The two copies of 5 cancel each other even though they are separated.
 
-### Methods and attributes shared with other number types
+## 11. Comparing values safely
 
-These exist so `int` can work smoothly alongside `float`, `fractions.Fraction` and `complex`:
+### When should I use `==` and `is`?
 
-- **`.as_integer_ratio()`** returns `(number, 1)`.
-- **`.is_integer()`** always returns `True` (added in **Python 3.12** — earlier versions raise `AttributeError`).
-- **`.conjugate()`** returns the integer itself.
-- **`.numerator` / `.denominator`** match `fractions.Fraction` (`5` and `1`).
-- **`.real` / `.imag`** match `complex` and `float` (`5` and `0`).
+Use `==` to check whether two values are equal. Use `is` to check whether two names refer to the very same object. A common use of `is` is checking for `None`, which can mean that a value is missing.
 
 ```python
-n = 5
-print(n.as_integer_ratio())         # (5, 1)
-print(n.conjugate())                # 5
-print(n.numerator, n.denominator)   # 5 1
-print(n.real, n.imag)               # 5 0
+count = 0
+print(count == 0)     # True
+print(count is None)  # False
+
+count = None
+print(count is None)  # True
 ```
 
----
+An empty search can return zero results. If the search has yet to run, the result count might be missing. Both values make `if count:` skip its block, so check for `None` when the difference matters.
 
-## 12. Equality, identity and conversion limits
+### Why does Python count True as an integer?
 
-### Why does `isinstance(True, int)` return `True`?
-
-- In Python, `bool` is built directly on top of `int`: `True` behaves like `1` and `False` behaves like `0`.
-- Because `1`, `1.0` and `True` are equal **and** produce the same internal lookup value (`hash()`), sets treat them as duplicates and dictionaries treat them as the **exact same key**.
+Python treats `bool` as a special kind of `int`. In arithmetic, `True` contributes 1 and `False` contributes 0. This makes it easy to count successful checks.
 
 ```python
-print(isinstance(True, int))               # True
-print(type(True) is int)                   # False
-print(True + True)                         # 2
-print(hash(1) == hash(1.0) == hash(True))  # True
-print(len({1, 1.0, True}))                 # 1
-print({1: "a", True: "b"})                 # {1: 'b'}
+print(isinstance(True, int))      # True
+checks = [True, False, True]
+print(sum(checks))                # 2
 ```
 
-- If you want to accept only real integers and reject `True`/`False`, check `type(x) is int`.
+### How do I accept only a positive whole number?
 
-### Why is `hash(-1)` equal to `hash(-2)`?
-
-- Python uses `hash()` under the hood to place items into sets and dictionaries. Inside Python's C code, `-1` already means "an error happened," so `hash(-1)` quietly returns `-2` instead.
+If a program receives a value that is already in Python, a simple `isinstance(value, int)` check also accepts Booleans. Use an exact type check when you need a plain integer.
 
 ```python
-print(hash(-1), hash(-2))    # -2 -2
-print(hash(-1) == hash(-2))  # True  (even though -1 == -2 is False!)
+for value in [10, 0, True, "10"]:
+    if type(value) is int and value > 0:
+        print(value)  # 10
 ```
 
-### Does `10**16 + 1 == float(10**16)` return `True`?
-
-- No. Some blog posts warn that large integers silently match rounded floats, but Python compares an `int` and a `float` by their **exact mathematical value**.
-
-```python
-print(10**16 + 1 == float(10**16))  # False
-```
-
-### Why should I never use `is` to compare integers?
-
-- `==` asks *"do these two numbers have the same value?"*
-- `is` asks *"are these two names pointing at the exact same object in memory?"*
-- Some CPython versions reuse integers from `-5` through `256`. The range and identity results below depend on the implementation and version. Only the equality results are guaranteed.
-
-```python
-a = int("256")
-b = int("256")
-print(a == b, a is b)  # True True   (possible output)
-
-x = int("257")
-y = int("257")
-print(x == y, x is y)  # True False  (possible output)
-```
-
-- **Extra surprise:** Inside the same script file or function, Python sometimes reuses the same literal number even when it is larger than `256` — so `a = 257; b = 257; a is b` can print `True` in a script and `False` when typed one line at a time.
-- **Rule of thumb:** Always use `==` or `!=` to compare numbers. Save `is` for checking `None`.
-
-### Why can printing a huge integer fail?
-
-CPython commonly defaults to a configurable 4,300-digit limit on decimal conversions between integers and text. This limits the work caused by unusually long inputs. It does not cap integer arithmetic. On Python 3.11 or later, `sys.get_int_max_str_digits()` after `import sys` reports the active limit. Zero means disabled.
-
-```python
-import sys
-
-print(sys.get_int_max_str_digits())  # 4300
-# str(10 ** 4300)  # ValueError: Exceeds the limit (4300 digits) for integer string conversion
-```
+Only the first value passes. Zero fails the positive-number check. The last two values are a Boolean and a string. Here `is` compares the type itself with `int`, while `>` compares numbers.
