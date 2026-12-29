@@ -1,0 +1,1038 @@
+# Python loops · Interview practice
+
+## How to read the questions
+
+Use these guidelines unless a question gives different instructions.
+
+### What should I write?
+
+- **Write a loop** means use `for` or `while` to do the work. For example, when practising addition, add the numbers one at a time instead of using `sum()`.
+- **Print** means show the answer on the screen with `print()`. If the question doesn’t say how to give your answer, printing it is fine.
+- **Return** means write a function and use `return` inside it. For example, `return total` lets the code that called your function use the answer.
+
+### What should I assume about the input?
+
+- **Index** means position, starting at zero. In `[8, 3, 5]`, the value at index `0` is `8`, and the value at index `2` is `5`.
+- Keep the original list unchanged and keep items in their original order. If a question says **in place**, change the original list itself.
+- Use integers for numbers and strings for words or labels. For dictionary keys and set elements, use values such as `7` or `"apple"`. Python won’t accept a list as a key or set element.
+
+### What sizes can I use?
+
+- A **count** can be zero. For shapes and patterns, use positive sizes such as 1, 2 or 3.
+- A **matrix** is a grid of values. Use at least one row and one column, with the same number of values in each row.
+- A **window** is a group of neighbouring items. Its size, `k`, must be at least 1 and cannot exceed the number of items. For a list of four items, `k` can be 1, 2, 3 or 4.
+
+### What if the question gives me code?
+
+- **Predict the output** means write down what you think will appear on the screen before you run the code.
+- **Debug** means find and fix a mistake. Start with the smallest input that shows the problem.
+- **Paper only** means follow the code by hand. If a loop might run forever, don’t run it in VS Code.
+
+## 1 Reading a loop
+
+### Q001 · Repeated values
+
+- [ ] Predict every printed line. How many turns run, and what happens when 7 appears again?
+
+```python
+for x in [7, 2, 7]:
+    print(x)
+```
+
+### Q002 · Follow a running total
+
+- [ ] Write the total before and after each addition. What prints when the loop finishes?
+
+```python
+total = 0
+for value in [4, -1, 0, 3]:
+    total += value
+print(total)
+```
+
+### Q003 · Which lines repeat?
+
+- [ ] Predict the output of A and B separately. Then replace `[2, 5]` with `[]` in both. How many lines does each version print?
+
+```python
+# A
+numbers = [2, 5]
+total = 0
+for value in numbers:
+    total += value
+    print(total)
+
+# B
+numbers = [2, 5]
+total = 0
+for value in numbers:
+    total += value
+print(total)
+```
+
+### Q004 · The space between letters
+
+- [ ] Predict each line, including the quotation marks. How many spaces does the loop visit?
+
+```python
+for ch in "a b":
+    print(repr(ch))
+```
+
+### Q005 · After the last turn
+
+- [ ] What does the last line print? Explain whether this loop gives `x` a separate scope.
+
+```python
+for x in range(1, 5):
+    pass
+print(x)
+```
+
+### Q006 · Who chooses the next value?
+
+- [ ] Predict the list. For each turn, record `i` when the turn starts and just after `i += 2`.
+
+```python
+out = []
+for i in range(4):
+    out.append(i)
+    i += 2
+print(out)
+```
+
+### Q007 · When no turn runs
+
+- [ ] Predict the output. Then imagine deleting `x = 9` and running the snippet as a new script. What changes?
+
+```python
+x = 9
+for x in []:
+    pass
+print(x)
+```
+
+### Q008 · Choose a loop
+
+- [ ] Write two short loops. First, print each score in `[8, 5, 9, 7, 6]` once. Then start at `13` and print each positive value before halving it with integer division (`// 2`). Stop at zero. Explain your choices.
+
+## 2 Range and boundaries
+
+### Q009 · Where does the range stop?
+
+- [ ] List the values produced by `range(2, 11, 3)`. Which candidate first fails the boundary check, and which would be the first strictly beyond 11 if you kept adding 3?
+
+### Q010 · Count down through zero
+
+- [ ] Complete `range(____)` so the values are `12, 9, 6, 3, 0`. Explain why a stop of `0` would miss the last value.
+
+- [ ] **Q011** Explain why range(2, 8, -1) is empty. Repair it to visit 2 through 7.
+- [ ] **Q012** Diagnose range(0, 5, 0). Explain how its behaviour differs from an empty range.
+- [ ] **Q013** Given integers a and b, visit every integer from a to b inclusive in either direction. Visit equal endpoints once.
+- [ ] **Q014** Given n ≥ 0, produce the positive odd numbers no greater than n without testing each number for oddness.
+- [ ] **Q015** Given a start value, nonzero step and count ≥ 0, construct a range with exactly that many terms.
+
+## 3 Positions and values
+
+- [ ] **Q016** For `[8, 0, 5]`, write each index alongside its value. Explain why using each value as an index fails.
+- [ ] **Q017** Produce a numbered list of names starting at 1 with enumerate. Preserve repeated names.
+- [ ] **Q018** Return the sum of elements sitting at indexes `0, 2, 4, ...` using `range()` with a step of `2`.
+- [ ] **Q019** Collect the even values from `[3, 4, 8, 1]`. Contrast this selection with taking values at even positions.
+- [ ] **Q020** Visit every valid index of a list backwards without slicing. Explain what happens for an empty list.
+- [ ] **Q021** Repair `range(len(items) - 1)` when the goal is to visit every item. Test lengths 0, 1 and 3.
+- [ ] **Q022** Build pairs (index, next value) for positions that have a successor. Explain the last legal index.
+- [ ] **Q023** Given a list of daily scores, count how many times a score is strictly greater than the previous day's score.
+- [ ] **Q024** Reverse a string without slicing (`[::-1]`) using a `for` loop.
+
+## 4 While loops and progress
+
+- [ ] **Q025** Return a list of numbers from `1` to `n` using a `while` loop with `i += 1` at the bottom.
+- [ ] **Q026** Return a countdown list from `n` down to `1` using a `while` loop.
+- [ ] **Q027** Compare two loops starting at i = 0 while i < 4. One prints before increasing i by one, the other prints afterwards. Trace both.
+- [ ] **Q028** Repair a loop that starts at i = 1 and repeatedly doubles i while i != 10. Stop at the first value at least 10.
+- [ ] **Q029** Write a while loop that collects every third item beginning at index 1. Convert it to a for loop and compare outputs.
+- [ ] **Q030** Trace a loop starting at 17 that repeatedly subtracts 5 while the value is at least 5. Return both the number of subtractions and the remainder.
+- [ ] **Q031** Predict the printed list. Trace i immediately before each condition check.
+
+  ```python
+  i = 0
+  out = []
+  while i < 4:
+      i += 1
+      if i == 2:
+          continue
+      out.append(i)
+  print(out)
+  ```
+
+- [ ] **Q032** Diagnose without running: i starts at 0. While i < 5, skip even i with continue and increment only after printing odd i. Identify the first stuck value and repair the loop.
+- [ ] **Q033** Return numbers from `1` to `n` skipping multiples of `3`, using `while` and `continue` without causing an infinite loop.
+- [ ] **Q034** Starting with a positive integer balance and a positive daily charge, deduct up to that charge each day until the balance is zero. Return the daily charges including any smaller final charge.
+- [ ] **Q035** Return `True` if `n` is a power of 2 (`1, 2, 4, 8, ...`) using a `while` loop.
+- [ ] **Q036** For integer n ≥ 0, find the largest integer r with r² ≤ n without a square-root function.
+
+## 5 Choosing what to remember
+
+- [ ] **Q037** Count values strictly above a given cutoff without building a filtered list.
+- [ ] **Q038** Given a positive integer `n`, return the sum of all integers from `1` to `n` using a `for` loop.
+- [ ] **Q039** Compute `n!` (`1 * 2 * ... * n`) using a `for` loop. Return `1` when `n == 0`.
+- [ ] **Q040** Explain why starting a product at zero fails. Repair the product of a list and define the result for an empty list as 1.
+- [ ] **Q041** Calculate the mean of only the non-negative readings in one pass. Return None if none qualify.
+- [ ] **Q042** Return a new list where each element at index `i` is the sum of `nums[0]` through `nums[i]`.
+- [ ] **Q043** Compute `nums[0] - nums[1] + nums[2] - nums[3] ...` using a `for` loop.
+- [ ] **Q044** From a starting balance and signed changes, return the lowest balance reached, including the starting balance.
+- [ ] **Q045** Return the index of the first change that makes a starting balance negative, or None. Assume a non-negative starting balance.
+- [ ] **Q046** Return a list for numbers `1` to `n`: `'FizzBuzz'` if divisible by 3 and 5, `'Fizz'` if by 3, `'Buzz'` if by 5, else the number as a string.
+
+## 6 Skipping and stopping
+
+- [ ] **Q047** Compare pass and continue in a loop over `[0, 1, 2]` where the chosen statement runs only for 1 and print(x) follows the condition. Predict both outputs.
+- [ ] **Q048** Ignore negatives with continue. Add the remaining values until the total first exceeds 100, including the crossing value. Return the final total.
+- [ ] **Q049** Find the smallest integer in `[start, end]` divisible by both 7 and 11, or `None`.
+- [ ] **Q050** Strip each line, skip blanks and lines beginning with `#`, and stop at the first stripped `END`. Return the retained stripped lines.
+- [ ] **Q051** Return the index of `target` in `items` using `for ... else`, or `-1` if not found.
+- [ ] **Q052** Predict both printed results. Which input reaches the loop’s else block?
+
+  ```python
+  def check_all_even(nums):
+      for n in nums:
+          if n % 2 != 0:
+              status = "has_odd"
+              break
+      else:
+          status = "all_even"
+      return status
+
+  print(check_all_even([2, 4, 6]))
+  print(check_all_even([2, 5, 6]))
+  ```
+
+- [ ] **Q053** Return `True` if every item is strictly greater than the previous one, using `for ... else`.
+- [ ] **Q054** Given strictly increasing positive IDs, return the first missing ID between 1 and the last observed ID. Return None for an empty or complete sequence.
+- [ ] **Q055** Given a list of strings, return the last index of a nonempty string or -1. Stop as soon as the answer is known.
+- [ ] **Q056** Return True if exactly one value is negative. Stop when further input cannot change a False result.
+- [ ] **Q057** Trace the difference between breaking out of a search and returning from its function when a final print("done") follows the loop.
+
+## 7 Tracking the best candidate
+
+- [ ] **Q058** Find the largest number without max. Test a list containing only negative values and explain why starting at zero fails.
+- [ ] **Q059** Find both extremes of a nonempty numeric list in one pass without min or max. Return (smallest, largest).
+- [ ] **Q060** Return the last index of the smallest number in a nonempty list. Explain how equality changes the update.
+- [ ] **Q061** Count occurrences of the maximum in one pass. Reset the count correctly whenever a higher maximum appears. Return 0 for `[]`.
+- [ ] **Q062** Return the longest word in a sentence (if tied, return the first one).
+- [ ] **Q063** Given a list of integers, return the second largest distinct value, or `None` if fewer than 2 distinct values exist.
+- [ ] **Q064** Return the maximum profit from one buy followed by one later sale. Return 0 if no profitable trade exists or fewer than two prices are available.
+- [ ] **Q065** Given a binary list of `0`s and `1`s, return the length of the longest run of `1`s.
+- [ ] **Q066** Scan log statuses (`'OK'` or `'ERR'`). Return `'CIRCUIT_OPEN'` if `'ERR'` happens 3 times in a row, else `'HEALTHY'`.
+- [ ] **Q067** Return the start index and length of the longest strictly increasing contiguous run. Prefer the earliest tie and return (None, 0) for `[]`.
+
+## 8 Building and scanning text
+
+- [ ] **Q068** Build a new string containing only letters, in their original order.
+- [ ] **Q069** Count words separated by one or more whitespace characters without split. Include leading and trailing whitespace in your tests.
+- [ ] **Q070** Join words with a supplied separator using a loop, without str.join. Place separators only between words.
+- [ ] **Q071** Capitalize the first letter of each word and lowercase the rest using a loop.
+- [ ] **Q072** Return `True` if a password has length >= 8 and contains at least one uppercase letter, one lowercase letter, and one digit.
+- [ ] **Q073** Collapse runs of identical adjacent characters into a single character.
+- [ ] **Q074** Encode consecutive runs of ASCII letters as letter followed by decimal count, including runs of one. For example, `aaabbc` gives `a3b2c1`.
+- [ ] **Q075** Decode a sequence of letter-count groups such as a12b2. Counts are positive decimal integers and letters are ASCII. Handle the final group.
+- [ ] **Q076** Count overlapping occurrences of a nonempty substring. Explain the last legal starting index.
+- [ ] **Q077** Shift lowercase ASCII letters forward by a supplied integer offset, wrapping after z. Leave every other character unchanged.
+- [ ] **Q078** Return `True` if every `'('` is properly matched and closed by `')'` in order.
+- [ ] **Q079** Find the first unmatched closing parenthesis index, or None if there is none. Ignore other characters and allow unmatched opening parentheses.
+
+## 9 Collections and parallel traversal
+
+- [ ] **Q080** Transform each (name, score) tuple into (name, passed) using a supplied pass mark. Keep input order.
+- [ ] **Q081** Return a new list with all non-zero elements in their original order followed by all zeros.
+- [ ] **Q082** Return a new list with all items `< pivot` first, then `== pivot`, then `> pivot`.
+- [ ] **Q083** Split a list into consecutive chunks of positive size, retaining a shorter final chunk.
+- [ ] **Q084** Return a list of `(current, next)` adjacent pairs from `items` using `zip()`.
+- [ ] **Q085** Compute the dot product `sum(a[i] * b[i])` of two equal-length numeric lists.
+- [ ] **Q086** Given two unequal lists, pair corresponding items and use None for missing partners. Do not silently drop leftovers.
+- [ ] **Q087** Given two equal-length lists of keys and values, build a dictionary retaining the first value for each key.
+- [ ] **Q088** Return a new list rotated right by `k` positions without slicing shortcuts.
+- [ ] **Q089** Given a list containing `n` distinct numbers from `0..n`, find the one missing number.
+
+## 10 Membership, frequency and grouping
+
+- [ ] **Q090** Build a character frequency dictionary without Counter. Include spaces and distinguish uppercase from lowercase.
+- [ ] **Q091** Return the first character occurring exactly once or None. Explain why a first encounter alone is insufficient.
+- [ ] **Q092** Return all most frequent words in first-appearance order. Use exact matches and return `[]` for no words.
+- [ ] **Q093** Return the first element that appears a second time as you scan left to right, or `None`.
+- [ ] **Q094** Return a new list with duplicate items removed, keeping the first appearance of each item.
+- [ ] **Q095** Return `True` if `s1` and `s2` contain the exact same character counts (case-insensitive, ignore spaces).
+- [ ] **Q096** Build a dictionary mapping each word length to a list of words of that length.
+- [ ] **Q097** Swap keys and values; since multiple keys can share a value, map each value to a list of its keys.
+- [ ] **Q098** Given two lists of integers, return their intersection including repeated matches up to the smaller count. Preserve the first list’s order.
+- [ ] **Q099** Given two dictionaries of item counts, merge them by adding counts for shared keys and keeping all other keys.
+
+## 11 Digits and changing numbers
+
+- [ ] **Q100** For 5070, trace the last digit and remaining integer after each extraction. Explain why the first extracted digit is 0.
+- [ ] **Q101** Count the digits of a non-negative integer using while without strings. Zero has one digit.
+- [ ] **Q102** Return the sum of the digits of a non-negative integer using `while`.
+- [ ] **Q103** Return the largest single digit in a non-negative integer using `while`.
+- [ ] **Q104** Reverse a non-negative integer arithmetically without strings. Explain why 120 becomes 21.
+- [ ] **Q105** Check whether an integer is a palindrome without converting it to text. Negative integers return False.
+- [ ] **Q106** A 3-digit number is an Armstrong number if the sum of cubes of its digits equals the number (e.g., `153 = 1^3 + 5^3 + 3^3`). Check any positive integer using its digit count.
+- [ ] **Q107** Convert a non-negative integer `n` to its binary string without calling `bin()`.
+- [ ] **Q108** Find the GCD of two positive integers `a` and `b` using a `while` loop.
+- [ ] **Q109** Return a list of the first `n` Fibonacci numbers (`0, 1, 1, 2, 3, 5, ...`).
+
+## 12 Nested loops and resets
+
+- [ ] **Q110** Trace every (i, j) for i in range(3) and j in range(2). Mark each restart of j.
+- [ ] **Q111** Compare two consecutive loops of lengths 3 and 4 with a loop of length 4 inside each turn of a loop of length 3. Count the body visits in each design.
+- [ ] **Q112** Repair a nested while loop where j is initialised only once before both loops. Produce all coordinates of a 2 by 3 grid.
+- [ ] **Q113** Predict which (i, j) pairs appear for i in range(4) and j in range(i). Identify the empty inner loop.
+- [ ] **Q114** Return all `(a, b)` combinations where `a` comes from `models` and `b` comes from `temps`.
+- [ ] **Q115** Predict the final count and identify which loop ends at break.
+
+  ```python
+  count = 0
+  for i in range(3):
+      for j in range(4):
+          if j == 1:
+              break
+          count += 1
+  print(count)
+  ```
+
+- [ ] **Q116** For each row of numbers, collect values before the first zero in that row. Continue processing the remaining rows.
+- [ ] **Q117** Return the count of odd values per row and the grand total. Include an empty row and decide which counter resets.
+- [ ] **Q118** Without using `set`, return `True` if every item in `b` exists somewhere in `a`.
+- [ ] **Q119** For a non-negative integer, repeatedly sum its digits until one digit remains. Trace which total resets for each round.
+- [ ] **Q120** Return a list of all prime numbers from `2` to `n` using a nested loop with `for ... else`.
+
+## 13 Constructing rows and shapes
+
+- [ ] **Q121** Build a `rows x cols` grid of `*` separated by spaces.
+- [ ] **Q122** Build a left-aligned triangle with 1 through n stars, one more per row. Use an inner loop and no spaces.
+- [ ] **Q123** Print `n` stars on row 1, `n - 1` on row 2, down to `1` star on the last row.
+- [ ] **Q124** Build a right-aligned triangle of height n. Use leading spaces to keep every row exactly n characters wide.
+- [ ] **Q125** Print a centered pyramid of height `n` where row `r` (`1..n`) has `n - r` leading spaces and `2 * r - 1` stars.
+- [ ] **Q126** Print an `n x n` square where `*` appears only on the first/last row or first/last column, and spaces inside.
+- [ ] **Q127** Print `n` rows where row `r` has `r` numbers, counting up continuously (`1` / `2 3` / `4 5 6`).
+- [ ] **Q128** Return an `n x n` multiplication table as a 2D list.
+- [ ] **Q129** Build an n by n checkerboard of alternating X and O starting with X at top left. Separate entries with single spaces.
+- [ ] **Q130** For 1 ≤ n ≤ 26, print n rows. Row r contains the first r uppercase ASCII letters separated by single spaces.
+- [ ] **Q131** Print a centred diamond with row widths 1, 3, …, 2n − 1, …, 3, 1. Show the widest row once. For n = 1 print one star.
+
+## 14 Matrices and coordinates
+
+- [ ] **Q132** Convert a list of lists (even with unequal row lengths) into a single flat list.
+- [ ] **Q133** Return triples (row, column, value) for every entry in a possibly ragged grid. Use zero-based positions and row-major order.
+- [ ] **Q134** Count how many cells in a 2D matrix are strictly less than `0`.
+- [ ] **Q135** Return the sum of each row. Empty rows contribute zero.
+- [ ] **Q136** Return the maximum of each row. Assume each row contains at least one number.
+- [ ] **Q137** Return a list containing the sum of each column in a rectangular 2D matrix.
+- [ ] **Q138** For a square `n x n` matrix, return `(main_diag_sum, anti_diag_sum)`.
+- [ ] **Q139** Create an `n x n` matrix with `1` on the main diagonal (`r == c`) and `0` everywhere else.
+- [ ] **Q140** Return a list of elements on the outer border (top row, bottom row, left col, right col) in row-major order.
+- [ ] **Q141** Given two matrices of the same dimensions, return their element-by-element sum.
+- [ ] **Q142** Flip rows into columns (`result[c][r] = matrix[r][c]`).
+- [ ] **Q143** Return the first row-major (row, column) of target or None. Use a flag to leave both loops without returning inside them.
+- [ ] **Q144** Generate the first `n` rows of Pascal's triangle where each inner value is the sum of the two values above it.
+
+## 15 Pairs and triplets
+
+- [ ] **Q145** For `[4, 4, 9]`, list all ordered index pairs including self-pairs. Then exclude only self-pairs. Explain why equal values may still form a pair.
+- [ ] **Q146** Generate every pair of positions i < j in a list. Trace j’s starting value for each i and explain which duplicates disappear.
+- [ ] **Q147** Count how many index pairs `(i, j)` with `i < j` satisfy `nums[i] + nums[j] == target`.
+- [ ] **Q148** An inversion is a pair `(i, j)` where `i < j` and `nums[i] > nums[j]`. Count total inversions.
+- [ ] **Q149** Given at least two numbers, find the pair of distinct positions with minimum absolute value difference. Break ties by earliest (i, j) with i < j. Return the two values in ascending order.
+- [ ] **Q150** List every index triple i < j < k for four positions. Explain why k starts at j + 1.
+- [ ] **Q151** Return sorted unique triplets `(a, b, c)` from `nums` where `a + b + c == 0`.
+- [ ] **Q152** Find the first pair of distinct positions with equal values in increasing i then j order, or None. Compare with the first repeated value on `[1, 2, 2, 1]`.
+
+## 16 Contiguous groups and sums
+
+- [ ] **Q153** For `[2, 4, 6]`, decide which of `[2, 6]`, `[4, 6]` and `[6, 4]` are contiguous slices. Give start and exclusive stop for each valid slice.
+- [ ] **Q154** Return all nonempty contiguous slices in increasing start order, then increasing end order.
+- [ ] **Q155** Count nonempty contiguous slices without constructing them. Explain why each starting position permits a different number of stops.
+- [ ] **Q156** Given a nonempty list, find the largest sum of any nonempty contiguous group using nested loops. Include an all-negative test.
+- [ ] **Q157** Return the number of nonempty contiguous groups summing to a target. Allow negative numbers and zeros. Extend each start one item at a time.
+- [ ] **Q158** Build a cumulative sum list with a leading zero. Use it to answer several inclusive (left, right) sum queries without scanning the interval again.
+- [ ] **Q159** For every group of exactly k consecutive items, recompute its sum from scratch. Count the additions and identify repeated work.
+
+## 17 Moving two positions
+
+- [ ] **Q160** Reverse `nums` in place using `left` and `right` pointers in a `while` loop.
+- [ ] **Q161** Ignore case and non-alphanumeric characters. Check whether the remaining text is a palindrome. Empty cleaned text qualifies.
+- [ ] **Q162** Given a **sorted** list `nums` and a `target`, return the `(left, right)` indexes that sum to `target`, or `None`.
+- [ ] **Q163** Return `True` if all characters of `s` appear in `t` in the same relative order (not necessarily adjacent).
+- [ ] **Q164** Given two sorted lists `a` and `b`, merge them into one sorted list without calling `sort()`.
+- [ ] **Q165** Compact the distinct values of a sorted list into its front in order, in place. Return only the integer count, including 0 for empty input. Ignore the unused tail.
+- [ ] **Q166** Given two sorted lists, return the number of distinct values they have in common. Skip duplicate runs without building sets.
+- [ ] **Q167** For at least two non-negative heights, maximise `min(h[i], h[j]) * (j - i)` over i < j. Explain why a narrower pair retaining the shorter wall cannot improve the area.
+
+## 18 Reusing work across windows
+
+- [ ] **Q168** For `[4, 2, 7, 1, 3]` and width 3, record the outgoing value, incoming value and total for each shift. Explain the first shift separately.
+- [ ] **Q169** Find the largest sum of `k` consecutive numbers using a sliding window loop.
+- [ ] **Q170** Return the earliest starting index of a length-k group containing the most even numbers. Avoid rescanning each group.
+- [ ] **Q171** Given positive integers `nums` and `target`, return the maximum length of a contiguous subarray whose sum is `<= target`.
+- [ ] **Q172** Show why shrinking immediately when a sum exceeds 3 can miss the longest valid group in `[4, -2, 1]`. Identify the failed assumption.
+- [ ] **Q173** Given positive numbers and a positive target, find the shortest contiguous group reaching at least the target sum. Return 0 if none qualifies.
+- [ ] **Q174** Find the length of the longest substring with no repeated character. Trace what happens when a repeated character is already outside the active group.
+
+## 19 Sorting and loop boundaries
+
+- [ ] **Q175** Perform one left-to-right pass swapping adjacent out-of-order values. Explain what is guaranteed about the final position.
+- [ ] **Q176** Sort a list in ascending order using bubble sort (with early exit if a pass makes zero swaps).
+- [ ] **Q177** Sort a list in ascending order by repeatedly finding the smallest remaining element and swapping it into position `i`.
+- [ ] **Q178** Insert one number into an already sorted list by shifting larger values right. Place it after equal values.
+- [ ] **Q179** Sort a copy by inserting each successive value into the already sorted prefix. Explain why index zero needs no insertion.
+
+## 20 Debugging interview code
+
+### Q180
+
+- [ ] Predict both results. Repair the function so it totals any list, including an empty one.
+
+```python
+def total(items):
+    result = 0
+    for x in items:
+        result += x
+        return result
+
+print(total([]))
+print(total([3, 5]))
+```
+
+### Q181
+
+- [ ] Predict both labels. Repair the search for targets at any position and for missing targets.
+
+```python
+for target in [6, 9]:
+    pos = -1
+    for i, value in enumerate([6, 4]):
+        if value == target:
+            pos = i
+            break
+    print("found" if pos else "missing")
+```
+
+### Q182
+
+- [ ] Predict the final list. Remove all negatives while preserving the original list object and the order of survivors.
+
+```python
+data = [-1, -2, 3]
+alias = data
+for x in data:
+    if x < 0:
+        data.remove(x)
+print(alias)
+```
+
+### Q183
+
+- [ ] Predict both rows. Repair the grid so only the first cell changes.
+
+```python
+grid = [[0] * 3] * 2
+grid[0][0] = 7
+for row in grid:
+    print(row)
+```
+
+### Q184
+
+- [ ] Trace both variables. Repair this update for strictly increasing lists of at least two numbers.
+
+```python
+values = [2, 8, 11]
+largest = values[0]
+second = None
+for x in values[1:]:
+    largest = x
+    second = largest
+print(second, largest)
+```
+
+### Q185
+
+- [ ] Predict the Boolean. Make the search correct for any row, including an empty row, without using break.
+
+```python
+found = False
+for x in [7, 2]:
+    if x == 7:
+        found = True
+    else:
+        found = False
+print(found)
+```
+
+### Q186
+
+- [ ] Find a false positive for this equality test. Repair it without comparing the complete lists directly.
+
+```python
+def same(a, b):
+    for x, y in zip(a, b):
+        if x != y:
+            return False
+    return True
+
+print(same([2, 4], [2, 4, 6]))
+```
+
+### Q187
+
+- [ ] Predict the contents of history. Repair it so each entry records only the values seen up to that turn.
+
+```python
+history = []
+current = []
+for x in [1, 2, 3]:
+    current.append(x)
+    history.append(current)
+print(history)
+```
+
+## 21 AI and data processing
+
+- [ ] **Q188** Given status codes in attempt order and a positive attempt limit, stop at 200, the limit or exhausted codes. Return (success, seconds_waited). Wait 1, 2, 4, … seconds only between actual attempts. Two failures with limit 2 give (False, 1).
+- [ ] **Q189** Given ordered (document_id, score) results with repeated IDs, retain each ID’s highest score. Return a dictionary in first-seen ID order.
+- [ ] **Q190** Given text, positive chunk width and overlap between zero and width minus one, return overlapping chunks. Stop once a chunk reaches the end. Empty text gives `[]`.
+- [ ] **Q191** Given ordered (id, token_count) records with positive costs, keep the longest initial sequence fitting a non-negative budget. Stop at the first record that would exceed it.
+- [ ] **Q192** Group ordered requests into consecutive batches with a positive token limit. Start a new batch when the next request would overflow. Each cost fits individually. Return no empty batches.
+- [ ] **Q193** Given (model, correct) records with Boolean outcomes, calculate the fraction correct per model. Include models with zero correct answers.
+- [ ] **Q194** Given ranked document IDs and a set of relevant IDs per query, return the fraction of queries with a relevant result in the first k positions for positive k. Count queries with no retrieved IDs as misses. Assume at least one query.
+- [ ] **Q195** Report the indexes of invalid MCQ dictionaries. Each must have a nonblank string `question`, an `options` list of four nonblank strings and an `answer_index` of type int from 0 to 3. Missing fields are invalid.
+
+## 22 Mixed interview round
+
+- [ ] **Q196** Given ordered daily totals, return the first day index where the sum strictly before it equals the sum strictly after it. Return -1 if absent.
+- [ ] **Q197** Given a sequence of daily stock deliveries and sales, report the longest stretch ending with the same inventory it began with. Treat deliveries as positive changes and sales as negative. Return the length or 0.
+- [ ] **Q198** Given meeting intervals sorted by start, combine overlapping or touching intervals. Return disjoint intervals in order. Each start is strictly before its end.
+- [ ] **Q199** Given a list of integers, return a list where each position holds the product of all other positions. Avoid division and repeated full scans. A singleton gives `[1]`.
+- [ ] **Q200** Given a row of occupied (1) and empty (0) seats, choose an empty seat as far as possible from the nearest occupied seat. Return the earliest tied index. Both kinds exist.
+- [ ] **Q201** Given a list of daily readings, return how many readings are strictly greater than every reading to their right. The last reading qualifies if present.
+- [ ] **Q202** Given strings of equal length, determine whether a consistent one-to-one replacement of characters turns the first into the second. Different source characters cannot share a replacement.
+- [ ] **Q203** Given a rectangular grid, return the first row-major position strictly larger than all its existing horizontal and vertical neighbours, or None. A lone cell qualifies.
+- [ ] **Q204** Given a list of integers, find the shortest contiguous group containing every distinct value present in the whole list. Return its length, or 0 for `[]`.
+- [ ] **Q205** Given an ordered event stream of (user, action) pairs, report the first invalid event index. Login requires being logged out and logout requires being logged in. Everyone begins logged out. Return None if all events are valid.
+
+## 23 Predict the output
+
+### Q206
+
+- [ ] Predict both lines. How many times is the upper bound evaluated?
+
+```python
+limit = 5
+seen = []
+for i in range(limit):
+    limit -= 1
+    seen.append(i)
+print(seen)
+print(limit)
+```
+
+### Q207
+
+- [ ] Predict every line, including the final pair of values.
+
+```python
+for i in range(2):
+    print("start", i)
+    for i in range(4, 6):
+        pass
+    print("end", i)
+print("last", i)
+```
+
+### Q208
+
+- [ ] Predict each pair. Which original index supplies the second word on each line?
+
+```python
+words = ["sun", "sea", "sky", "sand"]
+for i, word in enumerate(words[1:], start=1):
+    print(word, words[-i])
+```
+
+### Q209
+
+- [ ] Predict the final list. Which value is read when i is zero?
+
+```python
+a = [2, 5, 9, 4]
+out = []
+for i in range(len(a)):
+    if a[i] < a[i - 1]:
+        out.append(i)
+print(out)
+```
+
+### Q210
+
+- [ ] Predict the result. How would iterating over data[:] change it?
+
+```python
+data = [1, 2]
+for x in data:
+    if x < 4:
+        data.append(x + 2)
+print(data)
+```
+
+### Q211
+
+- [ ] Predict both lines. Which values are visited after the name is reassigned?
+
+```python
+items = [2, 4, 6]
+visited = []
+for x in items:
+    visited.append(x)
+    items = [x]
+print(visited)
+print(items)
+```
+
+### Q212
+
+- [ ] Predict the printed rows after both loops.
+
+```python
+rows = [[1], [2]]
+for row in rows:
+    row = row + [3]
+print(rows)
+for row in rows:
+    row += [4]
+print(rows)
+```
+
+### Q213
+
+- [ ] Predict the two lists. How many times does the second loop body run?
+
+```python
+pairs = zip("abc", [1, 2, 3])
+first = []
+second = []
+for pair in pairs:
+    first.append(pair)
+for pair in pairs:
+    second.append(pair)
+print(first, second)
+```
+
+### Q214
+
+- [ ] Predict every printed value, including what remains after the loop.
+
+```python
+values = iter([10, 20, 30, 40, 50])
+for x in values:
+    print(x, next(values, 0))
+print(list(values))
+```
+
+### Q215
+
+- [ ] Predict both lists. Which items remain for the second loop?
+
+```python
+stream = iter("banana")
+for ch in stream:
+    if ch == "n":
+        break
+print(list(stream))
+print(list(stream))
+```
+
+### Q216
+
+- [ ] Predict all lines. Which inputs reach the else block?
+
+```python
+for row in [[], [0, 0], [1, 0]]:
+    for x in row:
+        if x == 0:
+            continue
+        break
+    else:
+        print("clear")
+    print("done")
+```
+
+### Q217
+
+- [ ] Predict the digits and final value. What changes if the condition becomes n > 1?
+
+```python
+n = 19
+while n:
+    n, digit = divmod(n, 2)
+    print(digit, end="")
+else:
+    print(":", n)
+```
+
+### Q218
+
+- [ ] Predict the printed lines for both starting values.
+
+```python
+for n in [0, 3]:
+    while n > 0:
+        n -= 1
+        if n == 1:
+            break
+    else:
+        print("finished")
+    print(n)
+```
+
+### Q219
+
+- [ ] Predict the list and final value of x. Run as a fresh Python 3 script.
+
+```python
+x = 99
+values = [x * 2 for x in range(3)]
+print(values, x)
+```
+
+### Q220
+
+- [ ] Predict both lines. Which items were checked before the first result was known?
+
+```python
+items = iter([2, 4, 5, 8])
+print(all(x % 2 == 0 for x in items))
+print(list(items))
+```
+
+### Q221
+
+- [ ] Predict both counts. How many distinct dictionary keys remain?
+
+```python
+counts = {}
+for key in [True, 1, 1.0, False, 0]:
+    counts[key] = counts.get(key, 0) + 1
+print(len(counts))
+print(counts[1], counts[0])
+```
+
+### Q222
+
+- [ ] Trace the exact order of the printed pairs. Which outer turns produce no output?
+
+```python
+for i in range(5):
+    for j in range(i - 1, -1, -2):
+        print(i, j)
+```
+
+### Q223
+
+- [ ] Predict the printed lines. Which loop owns each else?
+
+```python
+for i in range(3):
+    for j in range(2):
+        if i == j:
+            break
+    else:
+        print("row", i)
+else:
+    print("end")
+```
+
+## 24 Trace and repair
+
+### Q224
+
+- [ ] Predict the printed values and the final length. Trace the first two turns before continuing.
+
+```python
+a = [3, 1, 4, 2]
+for i in range(len(a)):
+    print(a.pop(i % len(a)))
+print(len(a))
+```
+
+### Q225
+
+- [ ] Predict what prints before any exception. Identify the failing line and exception type.
+
+```python
+for a, b in [(1, 2), (3, 4), (5,)]:
+    print(a + b)
+print("done")
+```
+
+### Q226
+
+- [ ] Predict the result or exception. Repair the loop so it removes every key with a zero value.
+
+```python
+scores = {"a": 0, "b": 2, "c": 0}
+for name in scores:
+    if scores[name] == 0:
+        del scores[name]
+print(scores)
+```
+
+### Q227
+
+- [ ] Predict the final list. Repair the loop so each item becomes the sum of itself and its original left neighbour. Keep the first item unchanged.
+
+```python
+a = [1, 2, 3, 4]
+for i in range(1, len(a)):
+    a[i] += a[i - 1]
+print(a)
+```
+
+### Q228
+
+- [ ] Find the smallest nonempty input that causes an exception. Repair the code to compare only valid neighbours.
+
+```python
+a = [5, 3, 8]
+for i in range(len(a)):
+    if a[i] > a[i + 1]:
+        print(i)
+```
+
+### Q229
+
+- [ ] Predict the return value. Repair the function to return the first matching coordinates in row order, or None.
+
+```python
+def locate(grid, target):
+    pos = None
+    for r, row in enumerate(grid):
+        for c, value in enumerate(row):
+            if value == target:
+                pos = (r, c)
+                break
+    return pos
+
+print(locate([[4, 8], [8]], 8))
+```
+
+### Q230
+
+- [ ] Predict what prints. Fix the loop so it records every completed run, including the final one. Also handle empty text.
+
+```python
+text = "aaabbc"
+runs = []
+count = 1
+for i in range(1, len(text)):
+    if text[i] == text[i - 1]:
+        count += 1
+    else:
+        runs.append((text[i - 1], count))
+        count = 1
+print(runs)
+```
+
+### Q231
+
+- [ ] Predict the result. Fix this search for the largest sum of exactly two consecutive values in any list of length at least two.
+
+```python
+a = [-8, -3, -4, -1]
+best = 0
+for i in range(len(a) - 1):
+    best = max(best, a[i] + a[i + 1])
+print(best)
+```
+
+### Q232
+
+- [ ] Predict both results. Correct the function to accept a list only when every item is positive. An empty list qualifies.
+
+```python
+def positive(values):
+    for n in values:
+        if n > 0:
+            return True
+    return False
+
+print(positive([1, -2]))
+print(positive([]))
+```
+
+## 25 Termination puzzles
+
+**Do not run the original snippets.** Trace them on paper and run only your corrected versions.
+
+### Q233
+
+- [ ] Paper only. Does this terminate? Record the first four values checked and repair it so every negative integer eventually reaches zero.
+
+```python
+n = -12
+while n:
+    n //= 10
+print(n)
+```
+
+### Q234
+
+- [ ] Paper only. Does the search terminate? Trace (lo, hi) and repair the update so the result is the first index with value at least 6.
+
+```python
+a = [2, 5, 8, 9]
+lo, hi = 0, len(a) - 1
+while lo < hi:
+    mid = (lo + hi) // 2
+    if a[mid] < 6:
+        lo = mid
+    else:
+        hi = mid
+print(lo)
+```
+
+### Q235
+
+- [ ] Paper only. When does the queue first return to its original order? Change one condition so each original item moves to the back exactly once.
+
+```python
+queue = [3, 5, 8]
+moved = 0
+while queue:
+    queue.append(queue.pop(0))
+    moved += 1
+print(moved)
+```
+
+### Q236
+
+- [ ] Paper only. Does the inner loop finish for every row? Repair the code to visit exactly the positions strictly below the main diagonal.
+
+```python
+for i in range(4):
+    j = 0
+    while j < i:
+        print(i, j)
+        if j == 1:
+            continue
+        j += 1
+```
+
+## 26 Complete the code
+
+Replace each `____` before running the code. Keep the solution valid when the input changes.
+
+### Q237
+
+- [ ] Fill the three range arguments to select every second item from the last position backwards. Expected output is [60, 40, 20].
+
+```python
+a = [10, 20, 30, 40, 50, 60]
+out = []
+for i in range(____, ____, ____):
+    out.append(a[i])
+print(out)
+```
+
+### Q238
+
+- [ ] Fill both blanks so the output is [3, 8, 13]. Keep the values at positions 1, 4, 7 and so on.
+
+```python
+a = [0, 3, 1, 4, 8, 2, 9, 13]
+out = []
+for i, x in enumerate(a):
+    if i % ____ == ____:
+        out.append(x)
+print(out)
+```
+
+### Q239
+
+- [ ] Fill the blank with one statement. Print only the first two positive readings, even if more follow. Expected output is [2, 7].
+
+```python
+out = []
+for n in [0, 2, -5, 7, 8]:
+    if n > 0:
+        out.append(n)
+    if len(out) == 2:
+        ____
+print(out)
+```
+
+### Q240
+
+- [ ] Fill the blanks to print the lengths of the nonempty groups separated by zeros. Expected output is [2, 1, 2].
+
+```python
+sizes = []
+size = 0
+for n in [1, 4, 0, 0, 8, 0, 3, 2] + [0]:
+    if n:
+        size += 1
+    elif ____:
+        sizes.append(size)
+        size = ____
+print(sizes)
+```
+
+### Q241
+
+- [ ] Complete the inner range to visit earlier positions in reverse order for each i. Expected output is [(1, 0), (2, 1), (2, 0)].
+
+```python
+n = 3
+pairs = []
+for i in range(n):
+    for j in range(____, ____, -1):
+        pairs.append((i, j))
+print(pairs)
+```
+
+### Q242
+
+- [ ] Fill one expression to print the anti-diagonal from top right to bottom left. Expected output is [3, 5, 7]. Support any nonempty square matrix.
+
+```python
+grid = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+out = []
+for i in range(len(grid)):
+    out.append(grid[i][____])
+print(out)
+```
+
+### Q243
+
+- [ ] Fill one expression to print all width-k sums without resumming a slice. Expected output is [9, 7, 10].
+
+```python
+a = [2, 3, 4, 0, 6]
+k = 3
+total = sum(a[:k])
+out = [total]
+for i in range(k, len(a)):
+    total += a[i] - a[____]
+    out.append(total)
+print(out)
+```
+
+### Q244
+
+- [ ] Complete the condition so the loop prints the final suffix after removing leading zeros. Test an all-zero list too. Expected output for the given list is [4, 0, 5].
+
+```python
+a = [0, 0, 4, 0, 5]
+i = 0
+while ____:
+    i += 1
+print(a[i:])
+```
