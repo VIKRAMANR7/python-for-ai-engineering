@@ -1,4 +1,4 @@
-# Python sets
+# Python Sets
 
 - Suppose your search step returns document IDs, and two IDs each appear twice. You don’t care how many times they appeared or in what order — you just want to know **which distinct IDs** came back.
 - A **set** is a collection of unique items with no fixed order. Duplicates are removed automatically.
@@ -652,35 +652,16 @@ The distinct values are `{2, 3, 4}`. The repeated values are `{2, 4}`. Only `3` 
 
 ## Frozen sets
 
-### How do I put a set inside another set or use it as a dictionary key?
+A **`frozenset`** is a set whose items stay fixed. You can check whether it contains a value, but you cannot add or remove items after you create it.
 
 ```python
-pair_a = frozenset({"python", "ai"})
-pair_b = frozenset({"ai", "python"})
+allowed_roles = frozenset(["user", "assistant"])
 
-print(pair_a == pair_b)  # True
-
-topic_groups = {
-    frozenset({"python", "ai"}): "Core Track",
-    frozenset({"sql", "rag"}): "Data Track"
-}
-print(topic_groups[frozenset({"ai", "python"})])  # Core Track
+print("user" in allowed_roles)   # True
+print("guest" in allowed_roles)  # False
 ```
 
-- A **frozenset** is an immutable set. Once created, you cannot call `add()`, `remove()`, or `clear()` on it.
-- Because it cannot change, a `frozenset` is **hashable** — you can store it inside another set or use it as a dictionary key where item order shouldn’t matter (unlike a tuple, where `("python", "ai") != ("ai", "python")`).
-- All read-only set operations (`in`, `len()`, `|`, `&`, `-`, `^`, `<=`, `isdisjoint()`) work on frozensets.
-
-```python
-groups = {
-    frozenset({"python", "ai"}),
-    frozenset({"ai", "python"}),
-    frozenset({"sql"})
-}
-print(len(groups))  # 2
-```
-
-- The first two groups contain the same topics. Their order doesn’t matter, so only two distinct groups remain. Use a tuple instead if the first and second positions have different meanings.
+Use a regular `set` when you need to add or remove items.
 
 ## Choosing the right collection
 
@@ -690,10 +671,10 @@ print(len(groups))  # 2
 | --- | --- | --- | --- |
 | Keeps order? | Yes | Yes | No |
 | Allows duplicates? | Yes | Yes | No |
-| Can add or remove items? | Yes | No | Yes (`frozenset` is no) |
+| Can add or remove items? | Yes | No | Yes |
 | Indexing (`x[0]`)? | Yes | Yes | No |
 | Membership (`x in c`) | O(n) worst case | O(n) worst case | Fast (`O(1)` average) |
-| Usable as dict key? | No | Yes (if items are hashable) | No (`frozenset` is yes) |
+| Usable as dict key? | No | Yes (if items are hashable) | No |
 
 - Choose a **list** when order matters and items can repeat or change (chat history, batches, ranked results).
 - Choose a **tuple** for a fixed record whose positions have specific meanings (`(lat, lng)`, `(doc_id, page)`).
@@ -862,7 +843,6 @@ print(f"{jaccard_similarity('', ''):.2f}")            # 0.00
 import json
 
 tags: set[str] = {"python", "rag", "ai"}
-fixed_roles: frozenset[str] = frozenset({"system", "user", "assistant"})
 
 try:
     json.dumps(tags)
@@ -871,7 +851,6 @@ except TypeError:
 
 payload = json.dumps(sorted(tags))
 print(payload)
-print(len(fixed_roles))
 ```
 
 **Output**
@@ -879,11 +858,10 @@ print(len(fixed_roles))
 ```text
 Sets cannot be converted to JSON directly.
 ["ai", "python", "rag"]
-3
 ```
 
 - JSON has arrays, not sets, so `json.dumps(tags)` raises `TypeError`. Convert the set with `sorted(tags)` (for predictable order) or `list(tags)` before serializing.
-- In Python 3.9 and later, `set[str]` describes a set of strings and `frozenset[str]` describes an immutable set of strings.
+- In Python 3.9 and later, `set[str]` describes a set of strings.
 - `json.loads(payload)` reads the array back as a Python list. Use `set(json.loads(payload))` if you need a set again. Type hints describe the intended item types for readers and tools. They don’t convert or check the items automatically.
 
 ## Putting it together
