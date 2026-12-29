@@ -160,12 +160,6 @@ print(9 ** 0.5)      # 3.0
 ```
 
 - No ordinary positive or negative number gives `-1` when multiplied by itself. That’s why `math.sqrt(-1)` raises `ValueError`.
-- `(-1) ** 0.5` can give a **complex number**. Python uses `j` for the part that represents the square root of `-1`. The tiny number before `+1j` comes from rounding.
-
-```python
-print(9 ** 0.5, type(9 ** 0.5))  # 3.0 <class 'float'>
-print((-1) ** 0.5)               # (6.123233995736766e-17+1j)
-```
 
 ## Why some answers look slightly wrong
 
@@ -321,18 +315,6 @@ print(round(1234.56, -2))       # 1200.0
 print(type(round(1234.56, -2))) # <class 'float'>
 ```
 
-### How do I separate the two parts of `12.75`?
-
-```python
-import math
-
-print(math.modf(12.75))   # (0.75, 12.0)
-print(math.modf(-12.75))  # (-0.75, -12.0)
-print(abs(-12.75))        # 12.75
-```
-
-- `math.modf()` gives the fractional part first and the whole part second. Both keep the original sign. Use `abs()` when you only want the distance from zero.
-
 ### How do I add commas or extra zeros?
 
 ```python
@@ -384,7 +366,7 @@ score = 0.942
 print(f"{score=}")             # score=0.942
 ```
 
-## Working with prices and fractions
+## Working with prices and decimal values
 
 ### Why does `round(2.675, 2)` give `2.67`?
 
@@ -420,44 +402,12 @@ print(Decimal(0.1))  # 0.1000000000000000055511151231257827021181583404541015625
 ```
 
 - Whole numbers work too. `Decimal(5)` gives exactly five. Adding `Decimal("0.1") + 0.2` raises `TypeError` because one amount is a float.
-- If your rule says to round halfway amounts away from zero, use `ROUND_HALF_UP`. In `quantize()`, `Decimal("0.01")` asks for two decimal places and `Decimal("1")` asks for a whole number.
-
-```python
-from decimal import Decimal, ROUND_HALF_UP
-
-print(Decimal("2.675").quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))  # 2.68
-print(Decimal("2.5").quantize(Decimal("1"), rounding=ROUND_HALF_UP))       # 3
-```
-
-- With the same rule, `-2.5` becomes `-3`. It moves away from zero too.
-
-### Can I keep exactly one third?
-
-- Even with decimal digits, one third repeats forever. `Fraction` keeps the top and bottom numbers separately.
-
-```python
-from fractions import Fraction
-
-share = Fraction(1, 3)
-print(share)      # 1/3
-print(share * 3)  # 1
-```
 
 ## Large and small numbers
 
-### How large can a float get?
+### Can a large integer lose a digit when converted to a float?
 
-- On most computers Python uses 64 binary digits in total to store a float. There’s room for about 15 decimal digits you can reliably keep. You may see up to 17 digits when Python prints a float.
-- `sys.float_info.max` gives the largest ordinary positive float. `dig` tells you how many decimal digits you can reliably keep when converting a number within range to a float and back.
-
-```python
-import sys
-
-print(sys.float_info.max)  # 1.7976931348623157e+308
-print(sys.float_info.dig)  # 15
-```
-
-- A number can fit within that range and still lose its last digit. Compare these two lines.
+A float has limited precision. Two different large integers can become the same float. Watch the last digit in this example.
 
 ```python
 n = 9007199254740993
@@ -544,13 +494,21 @@ if valid:
 ```
 
 - Read the middle line as “keep each reading `x` if it’s finite.” The last check avoids calling `min()` on an empty list.
-- A set usually keeps one copy of each value. Two separately created `nan` values compare unequal. Reusing the same object gives a different result.
+
+### Why can a set contain two NaN values?
+
+A set normally stores a repeated value only once. Try creating two separate NaN values, then using the same one twice.
 
 ```python
 nan = float("nan")
 print(len({float("nan"), float("nan")}))  # 2
 print(len({nan, nan}))                    # 1
 ```
+
+- In the first set, each call to `float("nan")` creates a separate object. The two values compare unequal, so the set keeps both.
+- In the second set, both entries refer to the same object. Python recognises it as the same item, even though `nan == nan` is `False`.
+
+If you want to remove invalid readings, filter them with `math.isfinite()` before building the set.
 
 ### Can I use `if score:` to check whether a score exists?
 
@@ -563,17 +521,7 @@ print(bool(float("nan")))  # True
 ```
 
 - A real score of zero would be skipped, while `nan` would pass. For a score that’s already a float, use `math.isfinite(score)`.
-- Python remembers the sign of zero even though the two zeros compare equal. `math.copysign(1.0, neg_zero)` copies the sign onto `1.0` so you can see it.
-
-```python
-import math
-
-neg_zero = -1.0 * 0.0
-print(neg_zero)                   # -0.0
-print(str(neg_zero))              # -0.0
-print(neg_zero == 0.0)            # True
-print(math.copysign(1.0, neg_zero))  # -1.0
-```
+- Python can display zero as `-0.0`. It compares equal to `0.0`, and both count as false in an `if` statement.
 
 ## Checking input and using floats in a program
 
@@ -611,6 +559,50 @@ print((0.1).as_integer_ratio())  # (3602879701896397, 36028797018963968)
 ```
 
 - `(1, 2)` means exactly one half. The longer pair for `0.1` shows why the stored number differs slightly from one tenth.
+
+### How do I average scores when some are invalid?
+
+Suppose a model returns three scores, but one is missing. Keep only the finite numbers and divide by the number of scores you kept.
+
+```python
+import math
+
+scores = [0.8, float("nan"), 0.0]
+valid_scores = []
+
+for score in scores:
+    if math.isfinite(score):
+        valid_scores.append(score)
+
+if valid_scores:
+    average = sum(valid_scores) / len(valid_scores)
+    print(average)  # 0.4
+else:
+    print("No valid scores.")
+```
+
+The zero is a real score, so it counts. The two valid scores add up to 0.8. Dividing by two gives 0.4. If no scores are valid, the `else` block avoids division by zero.
+
+### How can I track the smallest and largest values in a loop?
+
+Start the smallest value at positive infinity and the largest at negative infinity. The first finite number replaces both.
+
+```python
+numbers = [-8.5, -2.0, -12.5]
+smallest = float("inf")
+largest = float("-inf")
+
+for number in numbers:
+    if number < smallest:
+        smallest = number
+    if number > largest:
+        largest = number
+
+print(smallest)  # -12.5
+print(largest)   # -2.0
+```
+
+Starting `largest` at zero would give the wrong answer here because every number is negative. This example assumes at least one finite number. For a nonempty list of finite numbers, `min(numbers)` and `max(numbers)` give the same answers.
 
 ### How do I show a model’s score and response time?
 
