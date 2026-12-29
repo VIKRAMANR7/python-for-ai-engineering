@@ -986,25 +986,3 @@ print(ranked[:2])  # [('Economy', 0.95), ('Geography', 0.89)]
 ```
 
 - Sorting puts the closest matches first. `[:2]` keeps up to two results. With one match you get one item. With no matches you get `[]`.
-
-## Python lists and NumPy arrays
-
-### Why do the same symbols give different answers in NumPy?
-
-- A Python list works well for messages, document titles and groups of records. **NumPy** is a separate Python library for working with numbers. Its arrays let you calculate with many values at once.
-- Compare the same three numbers in a list and a NumPy array. This example requires NumPy.
-
-```python
-import numpy as np
-
-numbers = [1, 2, 3]
-array = np.array(numbers)
-
-print(numbers * 2)             # [1, 2, 3, 1, 2, 3]
-print((array * 2).tolist())    # [2, 4, 6]
-print(numbers + numbers)       # [1, 2, 3, 1, 2, 3]
-print((array + array).tolist())  # [2, 4, 6]
-```
-
-- With lists, `*` repeats and `+` joins. With these arrays, `* 2` doubles each value and `+` adds the values in matching positions.
-- `.tolist()` turns each answer back into a Python list so you can compare the results in the same format.
