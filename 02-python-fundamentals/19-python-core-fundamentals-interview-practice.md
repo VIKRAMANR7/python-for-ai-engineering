@@ -1,18 +1,5 @@
 # Python core fundamentals · Interview practice
 
-**160 questions · 16 sections · Python 3.11 or newer**
-
-Start with one section. For a mock interview, choose one prediction, one repair and one task from the final section. Give yourself 30 minutes and explain your decisions aloud.
-
-### How to answer
-
-- **Predict or trace** — Write the exact output before running the snippet. If it stops, name the exception and identify what ran first. For a trace, track changed values and skipped expressions.
-- **Fix or fill** — Reproduce the failure or replace each `____`. Keep the stated behaviour for valid inputs and check the smallest case that could break your repair.
-- **Write** — Start in a blank file. Use the given variables unless the prompt asks you to read input. Print only the requested result. Quotation marks around sample strings show their boundaries.
-- **Test or explain** — Give a concrete example, the expected behaviour and the reason. When comparing two rules, find an input on which they disagree.
-
-Treat each question as a fresh script. Some snippets contain deliberate errors. Assume input fits the stated constraints unless validation is part of the task. Use the standard library. Check a box once you can solve the question again without help.
-
 ## 1 · Reading and repairing a script
 
 - [ ] **Q001 · Fix**   
